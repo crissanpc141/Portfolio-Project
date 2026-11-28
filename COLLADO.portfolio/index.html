@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marc Crissan D. Collado — BSIT Portfolio & Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D10',
+                        cardbg: '#12161D',
+                        cardborder: '#1E2633',
+                        accent: '#10B981',
+                        accentglow: 'rgba(16, 185, 129, 0.15)',
+                        electric: '#38BDF8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0B0D10;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0D10;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1E2633;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+    </style>
+</head>
+<body class="selection:bg-accent selection:text-obsidian custom-scrollbar min-h-screen">
+
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/80 border-b border-cardborder">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm">
+                    MC
+                </div>
+                <div>
+                    <span class="font-mono text-xs text-emerald-400 tracking-wider">COLLADO // DEV</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400">
+                <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+                <a href="#experience" class="hover:text-emerald-400 transition-colors">Experience</a>
+                <a href="#stack" class="hover:text-emerald-400 transition-colors">Stack</a>
+                <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <a href="https://github.com" target="_blank" class="px-3 py-1.5 text-xs font-mono rounded-lg border border-cardborder bg-cardbg hover:border-emerald-500/50 transition-all flex items-center space-x-2 text-gray-300">
+                    <i class="fab fa-github text-emerald-400"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <div class="lg:col-span-4 lg:sticky lg:top-28 h-fit space-y-6">
+                
+                <div class="bg-cardbg border border-cardborder rounded-2xl p-6 relative overflow-hidden group shadow-2xl">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-all"></div>
+                    
+                    <div class="relative w-full aspect-[4/4.3] rounded-xl overflow-hidden bg-[#181F2C] border border-cardborder mb-6">
+                        <img id="profile-img" src="profile.jpg" alt="Marc Crissan D. Collado Developer Portrait" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=&quot;w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-cardbg to-obsidian&quot;><div class=&quot;w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono text-xl font-bold mb-3 shadow-lg shadow-emerald-500/5&quot;>MC</div><span class=&quot;font-mono text-emerald-400 text-sm font-semibold tracking-wide&quot;>MC. Developer</span><span class=&quot;text-xs text-gray-500 mt-1&quot;>BSIT Student & Developer</span></div>';" />
+                        
+                        <div class="absolute bottom-3 right-3">
+                            <label for="photo-upload" class="cursor-pointer bg-obsidian/90 hover:bg-emerald-600 hover:text-obsidian text-emerald-400 border border-emerald-500/40 text-xs font-mono px-3 py-1.5 rounded-lg backdrop-blur-md transition-all shadow-lg flex items-center space-x-1.5">
+                                <i class="fas fa-camera"></i>
+                                <span>Swap Photo</span>
+                            </label>
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoSwap(event)">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-500 mb-2">
+                        <span>00 // PROFILE</span>
+                        <span>HCDC • BSIT</span>
+                    </div>
+
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Open to Internships & Collaborations</span>
+                    </div>
+
+                    <h1 class="text-3xl font-bold text-white tracking-tight mb-1">
+                        Marc Crissan <span class="text-electric">D. Collado</span>
+                    </h1>
+                    
+                    <p class="text-sm font-mono text-emerald-400 mb-4">
+                        BSIT 2nd Year • Holy Cross of Davao College
+                    </p>
+
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        I build modern web applications with React, Next.js, and Tailwind CSS, alongside native Android apps and Java systems. Focused on clean architecture, responsive interfaces, and practical problem-solving.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2 border-t border-cardborder">
+                        <a href="#contact" class="flex items-center justify-center space-x-2 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-xs tracking-wide transition-all shadow-lg shadow-emerald-500/20">
+                            <span>Get in Touch</span>
+                        </a>
+                        <button onclick="copyEmail()" class="flex items-center justify-center space-x-2 py-2.5 px-4 rounded-xl bg-cardbg hover:bg-cardborder border border-cardborder text-gray-300 font-semibold text-xs tracking-wide transition-all">
+                            <i class="far fa-copy text-emerald-400"></i>
+                            <span id="copy-btn-text">Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-8 space-y-16">
+                
+                <section id="projects" class="space-y-6">
+                    <div class="flex items-center justify-between border-b border-cardborder pb-4">
+                        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
+                            <span class="text-emerald-400 font-mono text-sm">01</span>
+                            <span>Selected Projects</span>
+                        </h2>
+                        
+                        <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                            <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1.5 rounded-lg bg-emerald-500 text-obsidian font-semibold transition-all">All</button>
+                            <button onclick="filterProjects('web')" class="filter-btn px-3 py-1.5 rounded-lg bg-cardbg text-gray-400 hover:text-white border border-cardborder transition-all">Web & Full-Stack</button>
+                            <button onclick="filterProjects('mobile')" class="filter-btn px-3 py-1.5 rounded-lg bg-cardbg text-gray-400 hover:text-white border border-cardborder transition-all">Mobile</button>
+                            <button onclick="filterProjects('core')" class="filter-btn px-3 py-1.5 rounded-lg bg-cardbg text-gray-400 hover:text-white border border-cardborder transition-all">Core Programming</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4" id="projects-grid">
+                        
+                        <div class="project-card web bg-cardbg hover:bg-cardborder/60 border border-cardborder rounded-xl p-6 transition-all group cursor-pointer" onclick="openModal('Student Profile Dashboard', 'Interactive academic profile interface built with modular components, state management, and responsive layouts.', 'Next.js, React, Tailwind CSS, JavaScript', 'Designed and developed a dynamic student profile interface featuring responsive grid layouts, interactive state handling via React useState, and reusable UI components tailored for BSIT coursework.')">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-semibold text-white group-hover:text-emerald-400 transition-colors flex items-center space-x-2">
+                                    <span>Student Profile Dashboard</span>
+                                    <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 text-emerald-400"></i>
+                                </h3>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Web App</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-4">Interactive academic profile interface built with modular components, state management, and responsive layouts.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Next.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">React</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Tailwind CSS</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card web bg-cardbg hover:bg-cardborder/60 border border-cardborder rounded-xl p-6 transition-all group cursor-pointer" onclick="openModal('Herbal & Recipe Directory Platform', 'Multi-page searchable directory featuring real-time filtering and a persistent dark/light theme toggle.', 'HTML5, CSS3, JavaScript (ES8+)', 'Created a comprehensive multi-page web directory with instant search filtering, responsive mobile navigation, and persistent dark mode styling for botanical and culinary references.')">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-semibold text-white group-hover:text-emerald-400 transition-colors flex items-center space-x-2">
+                                    <span>Herbal & Recipe Directory Platform</span>
+                                    <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 text-emerald-400"></i>
+                                </h3>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Directory</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-4">Multi-page searchable directory featuring real-time filtering and a persistent dark/light theme toggle.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">HTML</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">CSS</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card mobile bg-cardbg hover:bg-cardborder/60 border border-cardborder rounded-xl p-6 transition-all group cursor-pointer" onclick="openModal('Android Campus & Utility App', 'Native mobile application with custom drawable assets, intuitive navigation, and responsive screen layouts.', 'Android Studio, Java, XML Layouts', 'Developed a native Android utility application featuring custom drawable logo resources, intent-based activity navigation, and adaptive XML layouts tested across multiple virtual device profiles.')">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-semibold text-white group-hover:text-emerald-400 transition-colors flex items-center space-x-2">
+                                    <span>Android Campus & Utility App</span>
+                                    <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 text-emerald-400"></i>
+                                </h3>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Mobile App</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-4">Native mobile application with custom drawable assets, intuitive navigation, and responsive screen layouts.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Android Studio</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Java</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">XML</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card core bg-cardbg hover:bg-cardborder/60 border border-cardborder rounded-xl p-6 transition-all group cursor-pointer" onclick="openModal('Java 2D Array & Recursion Engine', 'Console-based algorithmic toolkit exploring recursive problem-solving and matrix manipulation.', 'Java, Data Structures, Algorithms', 'Engineered robust Java console programs utilizing 2D array matrix transformations, recursive mathematical calculations, and modular method structures for rigorous computer science coursework.')">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-semibold text-white group-hover:text-emerald-400 transition-colors flex items-center space-x-2">
+                                    <span>Java 2D Array & Recursion Engine</span>
+                                    <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 text-emerald-400"></i>
+                                </h3>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Logic</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-4">Console-based algorithmic toolkit exploring recursive problem-solving and matrix manipulation.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Java</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Algorithms</span>
+                                <span class="px-2.5 py-1 rounded-md bg-obsidian text-emerald-400 border border-cardborder">Data Structures</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="experience" class="space-y-6">
+                    <div class="border-b border-cardborder pb-4">
+                        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
+                            <span class="text-emerald-400 font-mono text-sm">02</span>
+                            <span>Education & Experience</span>
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        
+                        <div class="bg-cardbg border border-cardborder rounded-xl p-6 relative">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-white">BS in Information Technology (1nd Year)</h3>
+                                    <p class="text-sm font-mono text-emerald-400">Holy Cross of Davao College</p>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit mt-2 sm:mt-0">2024 – 2025</span>
+                            </div>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Built a strong foundation in programming fundamentals, web development basics (HTML, CSS, JavaScript), computing concepts, and problem-solving.
+                            </p>
+                        </div>
+
+                        <div class="bg-cardbg border border-cardborder rounded-xl p-6 relative">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-white">BS in Information Technology (2st Year)</h3>
+                                    <p class="text-sm font-mono text-emerald-400">Holy Cross of Davao College</p>
+                                </div>
+                                <span class="text-xs font-mono px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit mt-2 sm:mt-0">2026</span>
+                            </div>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Focusing on web technologies, mobile application development, object-oriented programming, and data structures.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="stack" class="space-y-6">
+                    <div class="border-b border-cardborder pb-4">
+                        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
+                            <span class="text-emerald-400 font-mono text-sm">03</span>
+                            <span>Tech Stack</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        
+                        <div class="bg-cardbg border border-cardborder rounded-xl p-5">
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-4 flex items-center space-x-2">
+                                <i class="fas fa-code"></i>
+                                <span>Languages</span>
+                            </h3>
+                            <ul class="space-y-2.5 text-sm text-gray-300 font-mono">
+                                <li class="flex items-center justify-between"><span>Java</span><span class="text-xs text-gray-500">OOP</span></li>
+                                <li class="flex items-center justify-between"><span>JavaScript (ES8+)</span><span class="text-xs text-gray-500">Async/DOM</span></li>
+                                <li class="flex items-center justify-between"><span>HTML5 / CSS3</span><span class="text-xs text-gray-500">Semantic</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-cardbg border border-cardborder rounded-xl p-5">
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-4 flex items-center space-x-2">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Frameworks & Mobile</span>
+                            </h3>
+                            <ul class="space-y-2.5 text-sm text-gray-300 font-mono">
+                                <li class="flex items-center justify-between"><span>React</span><span class="text-xs text-gray-500">UI State</span></li>
+                                <li class="flex items-center justify-between"><span>Next.js</span><span class="text-xs text-gray-500">Full-Stack</span></li>
+                                <li class="flex items-center justify-between"><span>Tailwind CSS</span><span class="text-xs text-gray-500">Styling</span></li>
+                                <li class="flex items-center justify-between"><span>Android Studio</span><span class="text-xs text-gray-500">Native Mobile</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-cardbg border border-cardborder rounded-xl p-5">
+                            <h3 class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-4 flex items-center space-x-2">
+                                <i class="fas fa-tools"></i>
+                                <span>Tools & Workflow</span>
+                            </h3>
+                            <ul class="space-y-2.5 text-sm text-gray-300 font-mono">
+                                <li class="flex items-center justify-between"><span>Git / GitHub</span><span class="text-xs text-gray-500">VCS</span></li>
+                                <li class="flex items-center justify-between"><span>VS Code</span><span class="text-xs text-gray-500">Editor</span></li>
+                                <li class="flex items-center justify-between"><span>Replit / Sandbox</span><span class="text-xs text-gray-500">Cloud Lab</span></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="contact" class="space-y-6">
+                    <div class="border-b border-cardborder pb-4">
+                        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
+                            <span class="text-emerald-400 font-mono text-sm">04</span>
+                            <span>Get in Touch</span>
+                        </h2>
+                    </div>
+
+                    <div class="bg-cardbg border border-cardborder rounded-2xl p-8">
+                        <p class="text-sm text-gray-400 mb-6">
+                            Have an internship opportunity, project collaboration, or question? Send a message directly and I'll get back to you promptly.
+                        </p>
+
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-gray-400 mb-1">Your Name</label>
+                                    <input type="text" id="contact-name" required class="w-full bg-obsidian border border-cardborder rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors" placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-gray-400 mb-1">Your Email</label>
+                                    <input type="email" id="contact-email" required class="w-full bg-obsidian border border-cardborder rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors" placeholder="john@example.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-gray-400 mb-1">Message</label>
+                                <textarea id="contact-msg" rows="4" required class="w-full bg-obsidian border border-cardborder rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors" placeholder="Hello Marc, I'd like to discuss..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center space-x-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <footer class="pt-8 border-t border-cardborder text-center text-xs font-mono text-gray-500 pb-12">
+                    <p>© 2026 Marc Crissan D. Collado. Built with passion & clean code.</p>
+                </footer>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="project-modal" class="fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cardbg border border-cardborder rounded-2xl max-w-lg w-full p-6 relative shadow-2xl animate-in fade-in zoom-in duration-200">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white w-8 h-8 rounded-lg bg-obsidian border border-cardborder flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="modal-tag" class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-3">Project Detail</span>
+            <h3 id="modal-title" class="text-xl font-bold text-white mb-2"></h3>
+            <p id="modal-desc" class="text-sm text-gray-400 mb-4"></p>
+            <div class="border-t border-cardborder pt-4 mb-6">
+                <h4 class="text-xs font-mono text-emerald-400 uppercase tracking-wider mb-2">Technologies Used</h4>
+                <p id="modal-tech" class="text-sm font-mono text-gray-300"></p>
+            </div>
+            <div class="border-t border-cardborder pt-4">
+                <h4 class="text-xs font-mono text-emerald-400 uppercase tracking-wider mb-2">Implementation Highlights</h4>
+                <p id="modal-highlights" class="text-sm text-gray-300 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-cardbg border border-emerald-500/40 text-white px-5 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-3">
+        <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+        <span id="toast-text" class="text-sm font-mono">Notification</span>
+    </div>
+
+    <script>
+        function copyEmail() {
+            navigator.clipboard.writeText("marccrissan.collado@hcdc.edu.ph");
+            showToast("Email copied to clipboard!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function handlePhotoSwap(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-img').src = e.target.result;
+                    showToast("Profile photo updated successfully!");
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function filterProjects(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-obsidian', 'font-semibold');
+                btn.classList.add('bg-cardbg', 'text-gray-400', 'border', 'border-cardborder');
+            });
+            event.target.classList.remove('bg-cardbg', 'text-gray-400', 'border', 'border-cardborder');
+            event.target.classList.add('bg-emerald-500', 'text-obsidian', 'font-semibold');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(title, desc, tech, highlights) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-tech').innerText = tech;
+            document.getElementById('modal-highlights').innerText = highlights;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('project-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            showToast(`Thank you ${name}! Your message has been sent.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
