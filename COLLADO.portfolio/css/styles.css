@@ -1,0 +1,40 @@
+body {
+    background-color: #0B0D10;
+    color: #F3F4F6;
+    font-family: "Inter", sans-serif;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #0B0D10;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #1E2633;
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #10B981;
+}
+
+.profile-image-fallback::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: #34D399;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+    white-space: pre-line;
+    content: "MC. Developer\A BSIT Student & Developer";
+    pointer-events: none;
+}
